@@ -1,0 +1,58 @@
+import { useState } from "react";
+import { BrandProvider } from "./components/BrandContext";
+import { BrandSelector } from "./components/BrandSelector";
+import { Navigation } from "./components/Navigation";
+import { Dashboard } from "./components/Dashboard";
+import { Inventory } from "./components/Inventory";
+import { Reservations } from "./components/Reservations";
+import { ConsumerInsights } from "./components/ConsumerInsights";
+import { AIRecommendations } from "./components/AIRecommendations";
+import { Operations } from "./components/Operations";
+import { Settings } from "./components/Settings";
+
+export default function App() {
+  const [currentPage, setCurrentPage] = useState("dashboard");
+  const [showBrandSelector, setShowBrandSelector] = useState(true);
+
+  const renderCurrentPage = () => {
+    switch (currentPage) {
+      case "dashboard":
+        return <Dashboard />;
+      case "inventory":
+        return <Inventory />;
+      case "reservations":
+        return <Reservations />;
+      case "insights":
+        return <ConsumerInsights />;
+      case "ai-recommendations":
+        return <AIRecommendations />;
+      case "operations":
+        return <Operations />;
+      case "settings":
+        return <Settings />;
+      default:
+        return <Dashboard />;
+    }
+  };
+
+  return (
+    <BrandProvider>
+      {showBrandSelector ? (
+        <BrandSelector onBrandSelect={() => setShowBrandSelector(false)} />
+      ) : (
+        <div className="flex h-screen bg-background">
+          <Navigation 
+            currentPage={currentPage} 
+            onPageChange={setCurrentPage}
+            onBrandSwitch={() => setShowBrandSelector(true)}
+          />
+          <main className="flex-1 overflow-auto">
+            <div className="p-8">
+              {renderCurrentPage()}
+            </div>
+          </main>
+        </div>
+      )}
+    </BrandProvider>
+  );
+}
